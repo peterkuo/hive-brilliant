@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 
-const ALLOWED = /^(index\.html|offline\.html|versions\.js|history\/(?:index\.json|v\d{3,}\.html)|LICENSE|download\.js|style\.css|config\.js|engine\.js|brilliant\.js|ai\.js|classics\.js|qr\.js|pvp\.js|app\.js|version\.js|locales\.js|site\.js|sitemap\.xml|sw\.js|manifest\.webmanifest|icons\/app-\d+\.png)$/;
+import { isAllowedPreviewFile } from './preview.mjs';
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -49,7 +49,7 @@ async function runBrowserSmoke() {
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     const file = path === '/' ? 'index.html' : path.slice(1);
-    if (ALLOWED.test(file)) {
+    if (isAllowedPreviewFile(file)) {
       try {
         const data = await readFile(new URL('../' + file, import.meta.url));
         res.writeHead(200, { 'Content-Type': types[extname(file)] || 'text/plain; charset=utf-8' });
