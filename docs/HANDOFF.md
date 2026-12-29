@@ -12,3 +12,7 @@
   - Round 1：88/100（2 項 P1：P2P 房間命名空間改用 `CFG.id`、自動鏡頭納入虛影六角格並保留上方評估條空間＋手機 `#evalSlot` 換行）
   - Round 2：**PASS · 98 / 100（0 P0, 0 P1）**
 - **本機預覽指令**：`node C:\projects\webApp\hive-brilliant\tools\preview.mjs`
+
+## 2026-12-29 多語增量（v002）
+
+補齊手牌、昆蟲、規則與評估選項。依 R234 r2 核對 18 語入口、德語與阿語切換及已存偏好，已重建 offline.html。verify、嚴格 lint、smoke 通過。由 v001 升至 v002。僅複驗此變動及直接影響，未重評整款。
