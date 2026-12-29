@@ -1305,7 +1305,9 @@
     }
     aiThinking = true;
     renderStatus();
-    aiTimer = setTimeout(() => {
+    const scheduledGame = state;
+    const timer = aiTimer = setTimeout(() => {
+      if (aiTimer !== timer || state !== scheduledGame || mode !== 'solo' || state.outcome || state.turn === humanSide || viewPly !== moveHistory.length) return;
       try {
         const mv = AI.chooseMove(state, level, { aiStyle, sparringLanded });
         aiThinking = false;
@@ -1631,6 +1633,9 @@
   }
 
   function openOnlineSession(role, code, hostSide, exp) {
+    clearTimeout(aiTimer);
+    aiTimer = null;
+    aiThinking = false;
     leavePvpIfActive();
     pvpRole = role;
     pvpRoomCode = code;
